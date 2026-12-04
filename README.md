@@ -1,5 +1,5 @@
 # Purpose
-The business is receiving many lines of data which need to include the PO, SKU, Ordered, and Received. The program is ran to assure that all the good lines with proper data are parsed and separated from bad lines which can be improper PO or SKU, and even missing Ordered/ Received data. Blank lines are filtered out by skipping over them. parse_file returns the Good lines and Bad lines list. The tool flags short lines (received less than ordered) in an audit csv. 
+The business is receiving many lines of data which need to include the PO, SKU, Ordered, and Received. The program runs to assure that all the good lines with proper data are parsed and separated from bad lines which can be improper PO or SKU, and even missing Ordered/ Received data. Blank lines are filtered out by skipping over them. parse_file returns the Good lines and Bad lines list. The tool will flag short lines (received less than ordered) in an audit csv. 
 
 ## Planned Flow
 1. Raw PO/receiving text file (one line per PO line: PO, SKU, ORDERED, RECEIVED)
