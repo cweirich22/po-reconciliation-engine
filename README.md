@@ -4,7 +4,7 @@ The business is receiving many lines of data which need to include the PO, SKU, 
 ## Planned Flow
 1. Raw PO/receiving text file (one line per PO line: PO, SKU, ORDERED, RECEIVED)
 2. `parse_po_line` / `parse_file`: good lines as `POLine` objects with PO, SKU, ordered, and received filled in; bad lines as a tuple of the line number and stripped line text, collected in a list
-3. CLI: prints a summary count line, then one line for each bad line, with exit codes (coming)
+3. CLI: prints a summary count line, then one line for each bad line, with exit codes (0 = all good, 1 = file not found, 2 = no file path given, 3 = bad lines found)
 4. SQLite tables for POs and receipts (coming)
 5. Audit CSV of short lines (coming)
 6. GitHub Actions CI to run the tests on every push (coming)
@@ -13,8 +13,36 @@ The business is receiving many lines of data which need to include the PO, SKU, 
 - Works today:
   - `parse_po_line`: takes one raw text line and returns a `POLine`, or raises `ValueError` if the line is bad
   - `parse_file`: takes a file path and returns the list of good `POLine` objects and the list of bad `(line number, text)` tuples
-- Tests: 8 passing (`python -m pytest -v`)
-- Next: CLI with exit codes, SQLite tables, audit CSV, GitHub Actions CI
+  - `cli`: prints the summary count and each bad line, exits 0 for all good, 1 for file not found, 2 for no file path given, 3 for bad lines found
+- Tests: 12 passing (`python -m pytest -v`)
+- Next: SQLite tables, audit CSV, GitHub Actions CI
+
+## Usage
+Runs the po_recon.cli on a PO receiving text file (PO, SKU, ORDERED, RECEIVED) and prints a summary of good and bad lines plus each bad line with its line number.
+
+From the project root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m po_recon.cli data/po_lines.txt
+```
+
+The `$env:PYTHONPATH` line is needed because plain `python` does not read `pyproject.toml` the way pytest does, so it won't find the `po_recon` package in `src/` on its own. The setting only lasts until the PowerShell window closes.
+
+Example output on `data/po_lines.txt`:
+
+```
+4 good, 1 bad
+line 5: PO-000,SKU-1042,ORDERED=50,RECEIVED=40
+```
+
+### Exit codes
+| Code | Meaning |
+|------|---------|
+| 0 | All lines good |
+| 1 | File not found |
+| 2 | No file path given |
+| 3 | Bad lines found |
 
 ## How to run tests
 From the project root:
