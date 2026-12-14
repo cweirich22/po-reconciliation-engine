@@ -14,7 +14,7 @@ The business is receiving many lines of data which need to include the PO, SKU, 
   - `parse_po_line`: takes one raw text line and returns a `POLine`, or raises `ValueError` if the line is bad
   - `parse_file`: takes a file path and returns the list of good `POLine` objects and the list of bad `(line number, text)` tuples
   - `cli`: prints the summary count and each bad line, exits 0 for all good, 1 for file not found, 2 for no file path given, 3 for bad lines found
-- Tests: 17 passing (`python -m pytest -v`)
+- Tests: 24 passing (`python -m pytest -v`)
 - Next: SQLite tables, audit CSV, GitHub Actions CI
 
 ## Usage
