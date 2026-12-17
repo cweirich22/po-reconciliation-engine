@@ -2,7 +2,7 @@
 import argparse  # loads the argparse module
 from pathlib import Path  # import Path from the pathlib module
 from po_recon.parsing import parse_file # imports parse_file from the parsing module in the po_recon package (works because src is on the search path)
-
+from po_recon.report import shorts_by_sku, ranked_shorts # imports shorts_by_sku and ranked_shorts from the report module in the po_recon package
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Check a PO receiving file and report good and bad lines") # builds the parser with a string as the description
@@ -16,6 +16,13 @@ def main(argv=None):
     print(f"{len(good)} good, {len(bad)} bad") # prints f string with the length of good and the length of bad
     for line_number, text in bad: # loops over each line_number and text tuple in bad and unpacks it into line_number and text
         print(f"line {line_number}: {text}") # prints the f string with line_number and text
+    good_shorts = shorts_by_sku(good) # calls short_by_sku with good then stores the result in good_shorts
+    shorts_ranked = ranked_shorts(good_shorts) # calls ranked_shorts with good_shorts and stores the result in shorts_ranked
+    if shorts_ranked != []: # checks if the shorts_ranked list is not empty before looping
+        for sku, qty in shorts_ranked: # loops through each sku and qty tuple in the shorts_ranked list
+            print(f"SHORT {sku}: {qty}") # prints the f string with sku and qty
+    else: # if the shorts_ranked list is empty
+        pass # pass to the next line
     if len(bad) > 0: # checks if the bad list has any bad lines in it
         return 3 # return with exit code 3
     return 0 # if no bad lines then exit code 0 which is success
